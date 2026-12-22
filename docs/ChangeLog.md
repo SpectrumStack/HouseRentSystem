@@ -37,6 +37,7 @@ All notable project changes for **HouseRent (`houserent.app`)** are tracked here
 - `dev.bat` and `run.ps1` to keep only the single `start` file in the project root.
 
 ### Updated
+- `assets/style.css` redesigned across the whole website with a colorful modern Fluent theme (blue-to-teal brand gradients, soft atmospheric radial background mesh, frosted glass header with accent strip, gradient active category tabs and primary buttons, hover-lifted listing cards with thumbnail zoom and accent borders, color-coded category/status pills, tinted specs and indigo Team-Up cards, colorful KPI card stripes, and refined data tables).
 - `login.php`, `assets/style.css`, and `assets/script.js` upgraded with a standard Fluent auth card, brand header, password visibility toggle (`initPasswordToggle()`), "Or continue with a demo role" divider, and icon-badged role option cards for Admin, Scout, and Hunter.
 - `AGENTS.md` to strictly require documentation updates, commit, and `git push origin main` after every single change (including small edits, assets, config, and docs) and to report any push failure immediately.
 - `post_tolet.php` redesigned into a lightweight modern quick-post experience with tap/drop signboard uploader, clickable category pill chips, compact 3-level location selector, optional auto-generated headline, and collapsible accordion for bonus photos/details.

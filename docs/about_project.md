@@ -14,8 +14,8 @@ House hunters end up walking under harsh weather for days, circling the same lan
 5. **Co-Tenant "Team-Up" System:** If a house hunter finds an ideal 2- or 3-room flat/office that is too large or costly alone, they can start or join a **Team-Up** directly on the listing page (e.g., *"2 people splitting a 2-room flat"*) and share the rent together.
 6. **Contributor Points & Reward Wallet:** Scouts and contributors earn points for uploading verified signboard photos, extra interior pictures, and status updates, redeemable for a percentage cash reward via MFS (bKash/Nagad).
 
-## 2. UI/UX Design Philosophy (Microsoft 365 Light Fluent + Idealista Layout)
-Inspired by **Idealista's** clean two-column layout paired with a calm **Microsoft 365 Light Fluent** minimal white theme (`#FAFAFC` canvas, `#FFFFFF` cards, `#0F6CBD` Fluent Blue accent):
+## 2. UI/UX Design Philosophy (Modern Fluent Color System + Idealista Layout)
+Inspired by **Idealista's** clean two-column layout paired with a vibrant **Fluent Light** color system (`#F3F6FB` soft radial mesh canvas, `#FFFFFF` elevated cards, `#0F6CBD` blue to `#0D9488` teal brand gradients, `#4F46E5` indigo Team-Up/sublet accents, and `#D97706` amber godown accents):
 - **Left Filter Panel:** Replaces complex GIS maps with clean cascading location dropdowns (`Country -> Division -> District/City -> Area/Upazila/Thana`), plus filters for **Property Type** (Flat/Home, Bachelor, Office, Room Sublet, Godown/Warehouse Sublet), **Min-Max Rent**, **Bedrooms**, and a toggle **"Show Grayed-Out / Past Listings"**.
 - **Right Listing Feed:** Clean horizontal property cards showing signboard/building thumbnails, rent, room specs, status badge (`Active` or `Marked rented X months ago`), **"View Phone"**, **"Mark Rented"**, and **"Team-Up"** indicators.
 
