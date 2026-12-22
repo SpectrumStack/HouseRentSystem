@@ -18,7 +18,8 @@ This repository is an **intern-friendly PHP + MySQL + HTML/CSS/Vanilla JS** web 
 
 ## 3. Git Commit & Push Conventions
 
-- **Always commit and push to GitHub** (`git push`) after completing each development task or feature.
+- **Mandatory after every change:** After EVERY single change (code, UI, database, assets, config, or documentation, no matter how small), always update the relevant docs, commit, and push to GitHub (`git push origin main`) before finishing the response. Do not leave changes uncommitted or unpushed.
+- If `git push` fails (for example, permission/403 or remote conflict), report the exact error clearly to the user right away.
 - Use **natural, human-written 2 to 5 word commit messages** in plain lowercase English that clearly state what was built.
 - **NO AI footprints, prefixes, or colons:** NEVER use `feat:`, `fix:`, `chore:`, `docs:`, `refactor:`, `style:`, `test:`, `build:`, `ci:`, or any colon `:` in commit messages.
 - Good examples:
@@ -28,12 +29,12 @@ This repository is an **intern-friendly PHP + MySQL + HTML/CSS/Vanilla JS** web 
   - `implement cascading location search`
   - `add signboard ocr upload`
 
-## 4. End-of-Task Documentation & Verification Sync
+## 4. Mandatory Documentation & Verification Sync (After Every Change)
 
-After completing **every** development task (before committing and pushing):
-1. Mark the completed item(s) `[x]` in `docs/backlog.md`.
+After **every** change (before committing and pushing):
+1. Mark any completed item(s) `[x]` in `docs/backlog.md`.
 2. Add a brief note under `## Unreleased` in `docs/ChangeLog.md`.
-3. Update `docs/about_project.md` (and `README.md` / `docs/srs.md` if relevant) whenever files, tables, or setup instructions change.
+3. Update `docs/about_project.md` (and `README.md` / `docs/srs.md` if relevant) whenever files, tables, assets, or setup instructions change.
 4. Regenerate `docs/codebase_map.md` (local/git-ignored) with the current file tree, file-to-file dependencies, function call chains, and frontend/backend code-level breakdown so any AI can debug issues from that single file.
 5. Run `php -l` on all modified `.php` files when PHP is available to verify zero syntax errors.
-6. Commit with a natural 2 to 5 word message and push to GitHub (`origin main`).
+6. Commit with a natural 2 to 5 word message and push to GitHub (`git push origin main`).

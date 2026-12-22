@@ -36,6 +36,7 @@ All notable project changes for **HouseRent (`houserent.app`)** are tracked here
 - `dev.bat` and `run.ps1` to keep only the single `start` file in the project root.
 
 ### Updated
+- `AGENTS.md` to strictly require documentation updates, commit, and `git push origin main` after every single change (including small edits, assets, config, and docs) and to report any push failure immediately.
 - `post_tolet.php` redesigned into a lightweight modern quick-post experience with tap/drop signboard uploader, clickable category pill chips, compact 3-level location selector, optional auto-generated headline, and collapsible accordion for bonus photos/details.
 - `assets/style.css` with Microsoft 365 Light Fluent theme, dropzone, category chips, accordion, KPI cards, and data table styles.
 - `index.php` and `post_tolet.php` to pre-select Bangladesh when it is the only country so all 8 divisions load immediately, with official Division / District / Upazila-Thana labels.
