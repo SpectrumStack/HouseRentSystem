@@ -8,7 +8,7 @@
  *   4. Details photo gallery thumbnail switcher ([data-gallery-thumb])
  *   5. Live signboard photo preview & OCR auto-fill ([data-signboard-input], [data-ocr-scan-btn])
  *   6. Mark Rented, Report Vacant Again & Co-Tenant Team-Up AJAX actions
- *   7. Demo quick-login buttons on login.php (Admin, Scout, Hunter)
+ *   7. Demo quick-login role cards & password visibility toggle on login.php
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -20,6 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initStatusReportActions();
     initTeamUpActions();
     initDemoQuickLogin();
+    initPasswordToggle();
 });
 
 /**
@@ -540,6 +541,26 @@ function initDemoQuickLogin() {
             identifierInput.value = btn.dataset.demoEmail || '';
             passwordInput.value   = btn.dataset.demoPassword || '';
             loginForm.submit();
+        });
+    });
+}
+
+/**
+ * Wires password show/hide toggle buttons ([data-password-toggle]).
+ */
+function initPasswordToggle() {
+    document.querySelectorAll('[data-password-toggle]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const targetId = btn.getAttribute('aria-controls') || 'password';
+            const input = document.getElementById(targetId);
+            if (!input) {
+                return;
+            }
+
+            const showing = input.type === 'text';
+            input.type = showing ? 'password' : 'text';
+            btn.setAttribute('aria-pressed', showing ? 'false' : 'true');
+            btn.setAttribute('aria-label', showing ? 'Show password' : 'Hide password');
         });
     });
 }

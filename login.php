@@ -66,8 +66,12 @@ render_header('Sign In');
 <div class="auth-wrap">
     <div class="card auth-card">
         <div class="auth-header">
-            <h1>Sign In</h1>
-            <p>Access your HouseRent account, saved team-ups, or scout wallet.</p>
+            <div class="auth-brand-row">
+                <span class="auth-brand-mark" aria-hidden="true">HR</span>
+                <span class="auth-brand-name">HouseRent</span>
+            </div>
+            <h1>Sign in to your account</h1>
+            <p>Access saved team-ups, scout wallet, or admin moderation.</p>
         </div>
 
         <?php if (!empty($errors)): ?>
@@ -78,39 +82,106 @@ render_header('Sign In');
             </div>
         <?php endif; ?>
 
-        <form method="post" action="login.php" novalidate>
+        <form method="post" action="login.php" novalidate class="auth-form">
             <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
 
             <div class="form-group">
                 <label class="label" for="identifier">Email or Phone Number</label>
-                <input class="input" type="text" id="identifier" name="identifier" value="<?= e($identifier) ?>" required placeholder="e.g. scout@houserent.app or 01711000002">
+                <input class="input" type="text" id="identifier" name="identifier" value="<?= e($identifier) ?>" required autocomplete="username" placeholder="e.g. scout@houserent.app or 01711000002">
             </div>
 
             <div class="form-group">
                 <label class="label" for="password">Password</label>
-                <input class="input" type="password" id="password" name="password" required placeholder="Enter your password">
+                <div class="password-field">
+                    <input class="input" type="password" id="password" name="password" required autocomplete="current-password" placeholder="Enter your password">
+                    <button type="button" class="password-toggle" data-password-toggle aria-label="Show password" aria-controls="password" aria-pressed="false">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
+                            <circle cx="12" cy="12" r="3"/>
+                        </svg>
+                    </button>
+                </div>
             </div>
 
-            <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+            <button type="submit" class="btn btn-primary btn-block auth-submit">Sign In</button>
         </form>
 
-        <div class="demo-box">
-            <strong>Quick Login as (Password: <code>password123</code>)</strong>
-            <div class="demo-login-grid" data-demo-login-group>
-                <button type="button" class="demo-login-btn" data-demo-email="admin@houserent.app" data-demo-password="password123">
-                    <span class="demo-login-role">Admin</span>
-                    <span class="demo-login-email">admin@houserent.app</span>
-                </button>
-                <button type="button" class="demo-login-btn" data-demo-email="scout@houserent.app" data-demo-password="password123">
-                    <span class="demo-login-role">Scout</span>
-                    <span class="demo-login-email">scout@houserent.app</span>
-                </button>
-                <button type="button" class="demo-login-btn" data-demo-email="hunter@houserent.app" data-demo-password="password123">
-                    <span class="demo-login-role">Hunter</span>
-                    <span class="demo-login-email">hunter@houserent.app</span>
-                </button>
-            </div>
+        <div class="auth-divider" role="separator" aria-label="Quick demo login">
+            <span>Or continue with a demo role</span>
         </div>
+
+        <div class="demo-role-list" data-demo-login-group>
+            <button type="button" class="demo-role-card is-admin" data-demo-email="admin@houserent.app" data-demo-password="password123">
+                <span class="demo-role-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/>
+                        <path d="m9 12 2 2 4-4"/>
+                    </svg>
+                </span>
+                <span class="demo-role-body">
+                    <span class="demo-role-title-row">
+                        <span class="demo-role-name">Admin</span>
+                        <span class="demo-role-tag">System</span>
+                    </span>
+                    <span class="demo-role-desc">Moderation, locations &amp; payouts</span>
+                </span>
+                <span class="demo-role-arrow" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12h14"/>
+                        <path d="m12 5 7 7-7 7"/>
+                    </svg>
+                </span>
+            </button>
+
+            <button type="button" class="demo-role-card is-scout" data-demo-email="scout@houserent.app" data-demo-password="password123">
+                <span class="demo-role-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z"/>
+                        <circle cx="12" cy="13" r="3"/>
+                    </svg>
+                </span>
+                <span class="demo-role-body">
+                    <span class="demo-role-title-row">
+                        <span class="demo-role-name">Scout</span>
+                        <span class="demo-role-tag">Contributor</span>
+                    </span>
+                    <span class="demo-role-desc">Upload To-Let boards &amp; earn points</span>
+                </span>
+                <span class="demo-role-arrow" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12h14"/>
+                        <path d="m12 5 7 7-7 7"/>
+                    </svg>
+                </span>
+            </button>
+
+            <button type="button" class="demo-role-card is-hunter" data-demo-email="hunter@houserent.app" data-demo-password="password123">
+                <span class="demo-role-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m3 10 9-7 9 7"/>
+                        <path d="M5 10v10h14V10"/>
+                        <path d="M9 20v-6h6v6"/>
+                    </svg>
+                </span>
+                <span class="demo-role-body">
+                    <span class="demo-role-title-row">
+                        <span class="demo-role-name">Hunter</span>
+                        <span class="demo-role-tag">Tenant</span>
+                    </span>
+                    <span class="demo-role-desc">Browse homes &amp; join team-ups</span>
+                </span>
+                <span class="demo-role-arrow" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12h14"/>
+                        <path d="m12 5 7 7-7 7"/>
+                    </svg>
+                </span>
+            </button>
+        </div>
+
+        <p class="demo-role-note">
+            Demo password: <code>password123</code> (uses standard login verification)
+        </p>
 
         <div class="auth-footer">
             New to HouseRent? <a href="register.php">Create an account</a>
