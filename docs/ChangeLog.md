@@ -5,6 +5,7 @@ All notable project changes for **HouseRent (`houserent.app`)** are tracked here
 ## Unreleased
 
 ### Added
+- Quick login role buttons (Admin, Scout, Hunter) on `login.php` wired via `initDemoQuickLogin()` in `assets/script.js` and styled in `assets/style.css` so users can sign into any demo role through the standard CSRF-protected login form.
 - `assets/demo/*.jpg` standard 960x640 realistic To-Let signboard, exterior, and interior photos replacing placeholder SVGs across all 7 seeded listings in `core/database.sql` (including dedicated interior photos for the Dhanmondi flat and Mirpur room sublet).
 - `assets/favicon.svg` brand favicon matching the Fluent Blue HR mark linked in `core/functions.php`.
 - `assets/demo/*.svg` offline demo signboard, exterior, and interior images linked to seeded listings in `core/database.sql` (plus a pending Sylhet listing, pending vacant-again report, and pending bKash payout for Admin demo).

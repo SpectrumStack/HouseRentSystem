@@ -8,6 +8,7 @@
  *   4. Details photo gallery thumbnail switcher ([data-gallery-thumb])
  *   5. Live signboard photo preview & OCR auto-fill ([data-signboard-input], [data-ocr-scan-btn])
  *   6. Mark Rented, Report Vacant Again & Co-Tenant Team-Up AJAX actions
+ *   7. Demo quick-login buttons on login.php (Admin, Scout, Hunter)
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -18,6 +19,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initSignboardUploadAndOcr();
     initStatusReportActions();
     initTeamUpActions();
+    initDemoQuickLogin();
 });
 
 /**
@@ -514,6 +516,32 @@ async function postAjaxForm(ajaxUrl, payload) {
     }
 
     return data;
+}
+
+/**
+ * Wires one-click role login buttons (Admin, Scout, Hunter) inside login.php.
+ */
+function initDemoQuickLogin() {
+    const group = document.querySelector('[data-demo-login-group]');
+    if (!group) {
+        return;
+    }
+
+    const identifierInput = document.getElementById('identifier');
+    const passwordInput   = document.getElementById('password');
+    const loginForm       = identifierInput ? identifierInput.closest('form') : null;
+
+    group.querySelectorAll('[data-demo-email]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            if (!identifierInput || !passwordInput || !loginForm) {
+                return;
+            }
+
+            identifierInput.value = btn.dataset.demoEmail || '';
+            passwordInput.value   = btn.dataset.demoPassword || '';
+            loginForm.submit();
+        });
+    });
 }
 
 /**

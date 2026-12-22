@@ -95,12 +95,21 @@ render_header('Sign In');
         </form>
 
         <div class="demo-box">
-            <strong>Demo Accounts (Password: <code>password123</code>)</strong>
-            <ul>
-                <li>Admin: <code>admin@houserent.app</code></li>
-                <li>Scout: <code>scout@houserent.app</code></li>
-                <li>Hunter: <code>hunter@houserent.app</code></li>
-            </ul>
+            <strong>Quick Login as (Password: <code>password123</code>)</strong>
+            <div class="demo-login-grid" data-demo-login-group>
+                <button type="button" class="demo-login-btn" data-demo-email="admin@houserent.app" data-demo-password="password123">
+                    <span class="demo-login-role">Admin</span>
+                    <span class="demo-login-email">admin@houserent.app</span>
+                </button>
+                <button type="button" class="demo-login-btn" data-demo-email="scout@houserent.app" data-demo-password="password123">
+                    <span class="demo-login-role">Scout</span>
+                    <span class="demo-login-email">scout@houserent.app</span>
+                </button>
+                <button type="button" class="demo-login-btn" data-demo-email="hunter@houserent.app" data-demo-password="password123">
+                    <span class="demo-login-role">Hunter</span>
+                    <span class="demo-login-email">hunter@houserent.app</span>
+                </button>
+            </div>
         </div>
 
         <div class="auth-footer">
