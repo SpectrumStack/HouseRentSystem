@@ -50,9 +50,10 @@ houserent/
 │   ├── ajax.php           # JSON endpoints for cascading dropdowns & live actions
 │   └── database.sql       # MySQL schema & Bangladesh 8-division location seeds
 ├── assets/
+│   ├── favicon.svg        # Brand favicon matching the Fluent Blue HR mark
 │   ├── style.css          # Microsoft 365 Light Fluent minimal white responsive UI
 │   ├── script.js          # Cascading selects, dial/copy, OCR preview, archive & Team-Up handlers
-│   ├── demo/              # Offline SVG signboard & room demo images
+│   ├── demo/              # Offline standard JPG signboard & property demo photos
 │   └── uploads/
 │       └── .gitkeep       # Stores uploaded To-Let signboard photos
 └── docs/

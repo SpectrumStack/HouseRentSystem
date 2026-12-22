@@ -5,6 +5,8 @@ All notable project changes for **HouseRent (`houserent.app`)** are tracked here
 ## Unreleased
 
 ### Added
+- `assets/demo/*.jpg` standard 960x640 realistic To-Let signboard, exterior, and interior photos replacing placeholder SVGs across all 7 seeded listings in `core/database.sql` (including dedicated interior photos for the Dhanmondi flat and Mirpur room sublet).
+- `assets/favicon.svg` brand favicon matching the Fluent Blue HR mark linked in `core/functions.php`.
 - `assets/demo/*.svg` offline demo signboard, exterior, and interior images linked to seeded listings in `core/database.sql` (plus a pending Sylhet listing, pending vacant-again report, and pending bKash payout for Admin demo).
 - Points Engine helpers (`award_points`, `award_listing_approval_points`) in `core/functions.php` crediting `+50` base + `+20` extra photos + `+15` complete details on approval, `+15` on duplicate merge/restore, and `+10` on verified status reports.
 - `wallet.php` Contributor Points Wallet showing available points, uploaded signboard table, transaction history, and bKash/Nagad MFS payout requests.

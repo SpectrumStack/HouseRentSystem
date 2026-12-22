@@ -87,10 +87,11 @@ houserent/
 │   ├── ajax.php
 │   └── database.sql
 ├── assets/
+│   ├── favicon.svg
 │   ├── style.css
 │   ├── script.js
 │   ├── demo/
-│   │   └── *.svg
+│   │   └── *.jpg
 │   └── uploads/
 │       └── .gitkeep
 └── docs/

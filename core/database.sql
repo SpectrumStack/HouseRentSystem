@@ -844,19 +844,20 @@ INSERT INTO listings (
 );
 
 -- ============================================================================
--- Seed Data: Listing Demo Images (Offline SVG Signboards & Multi-Photo Galleries)
+-- Seed Data: Listing Demo Images (Offline JPG Signboards & Multi-Photo Galleries)
 -- ============================================================================
 INSERT INTO listing_images (listing_id, image_path, image_type, uploaded_by) VALUES
-(1, 'assets/demo/tolet_1.svg', 'signboard', 2),
-(1, 'assets/demo/exterior_1.svg', 'exterior', 2),
-(1, 'assets/demo/interior_1.svg', 'interior', 2),
-(2, 'assets/demo/tolet_2.svg', 'signboard', 2),
-(2, 'assets/demo/interior_1.svg', 'interior', 2),
-(3, 'assets/demo/tolet_3.svg', 'signboard', 2),
-(4, 'assets/demo/tolet_4.svg', 'signboard', 2),
-(5, 'assets/demo/tolet_5.svg', 'signboard', 2),
-(6, 'assets/demo/tolet_6.svg', 'signboard', 2),
-(7, 'assets/demo/tolet_7.svg', 'signboard', 2);
+(1, 'assets/demo/tolet_1.jpg', 'signboard', 2),
+(1, 'assets/demo/exterior_1.jpg', 'exterior', 2),
+(1, 'assets/demo/interior_1.jpg', 'interior', 2),
+(2, 'assets/demo/tolet_2.jpg', 'signboard', 2),
+(2, 'assets/demo/interior_2.jpg', 'interior', 2),
+(3, 'assets/demo/tolet_3.jpg', 'signboard', 2),
+(3, 'assets/demo/interior_3.jpg', 'interior', 2),
+(4, 'assets/demo/tolet_4.jpg', 'signboard', 2),
+(5, 'assets/demo/tolet_5.jpg', 'signboard', 2),
+(6, 'assets/demo/tolet_6.jpg', 'signboard', 2),
+(7, 'assets/demo/tolet_7.jpg', 'signboard', 2);
 
 -- ============================================================================
 -- Seed Data: Sample Team-Up, Status Report, Points Ledger & Payout Request

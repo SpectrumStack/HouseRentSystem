@@ -217,6 +217,7 @@ function render_header(string $title, bool $isAdmin = false): void
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= e($title) ?> - HouseRent</title>
+    <link rel="icon" type="image/svg+xml" href="<?= e($prefix) ?>assets/favicon.svg">
     <link rel="stylesheet" href="<?= e($prefix) ?>assets/style.css">
 </head>
 <body>
