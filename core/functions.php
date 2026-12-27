@@ -206,10 +206,12 @@ function time_ago(?string $datetime): string
  */
 function render_header(string $title, bool $isAdmin = false): void
 {
-    $prefix = $isAdmin ? '../' : '';
-    $user   = current_user();
-    $flash  = flash_get();
-    $page   = basename($_SERVER['SCRIPT_NAME'] ?? 'index.php');
+    $prefix   = $isAdmin ? '../' : '';
+    $user     = current_user();
+    $flash    = flash_get();
+    $page     = basename($_SERVER['SCRIPT_NAME'] ?? 'index.php');
+    $cssPath  = dirname(__DIR__) . '/assets/style.css';
+    $cssVer   = file_exists($cssPath) ? (string) filemtime($cssPath) : '1';
     ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -218,14 +220,23 @@ function render_header(string $title, bool $isAdmin = false): void
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= e($title) ?> - HouseRent</title>
     <link rel="icon" type="image/svg+xml" href="<?= e($prefix) ?>assets/favicon.svg">
-    <link rel="stylesheet" href="<?= e($prefix) ?>assets/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="<?= e($prefix) ?>assets/style.css?v=<?= e($cssVer) ?>">
 </head>
-<body>
+<body class="<?= $isAdmin ? 'is-admin-shell' : '' ?>">
     <header class="site-header">
         <div class="container header-inner">
             <a href="<?= e($prefix) ?>index.php" class="brand">
-                <span class="brand-mark">HR</span>
-                <span>HouseRent</span>
+                <span class="brand-mark" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m3 10.5 9-7.5 9 7.5"/>
+                        <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/>
+                        <path d="M9.5 21v-6a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v6"/>
+                    </svg>
+                </span>
+                <span class="brand-text">House<span>Rent</span></span>
             </a>
 
             <nav class="nav-links" aria-label="Main navigation">
@@ -240,13 +251,14 @@ function render_header(string $title, bool $isAdmin = false): void
             <div class="nav-actions">
                 <?php if ($user !== null): ?>
                     <span class="nav-user">
-                        <span><?= e($user['name']) ?></span>
-                        <span class="role-badge"><?= e(ucfirst($user['role'])) ?></span>
+                        <span class="nav-user-dot" data-role="<?= e($user['role']) ?>" aria-hidden="true"></span>
+                        <span class="nav-user-name"><?= e($user['name']) ?></span>
+                        <span class="role-badge" data-role="<?= e($user['role']) ?>"><?= e(ucfirst($user['role'])) ?></span>
                     </span>
-                    <a href="<?= e($prefix) ?>logout.php" class="btn btn-ghost">Logout</a>
+                    <a href="<?= e($prefix) ?>logout.php" class="btn btn-ghost btn-sm">Logout</a>
                 <?php else: ?>
-                    <a href="<?= e($prefix) ?>login.php" class="btn btn-ghost">Login</a>
-                    <a href="<?= e($prefix) ?>register.php" class="btn btn-primary">Register</a>
+                    <a href="<?= e($prefix) ?>login.php" class="btn btn-ghost btn-sm">Sign In</a>
+                    <a href="<?= e($prefix) ?>register.php" class="btn btn-primary btn-sm">Get Started</a>
                 <?php endif; ?>
             </div>
         </div>
@@ -266,22 +278,69 @@ function render_header(string $title, bool $isAdmin = false): void
 }
 
 /**
- * Renders the shared minimal Fluent footer and includes assets/script.js.
+ * Renders the shared rich dark-slate multi-column footer and includes assets/script.js.
  */
 function render_footer(bool $isAdmin = false): void
 {
     $prefix = $isAdmin ? '../' : '';
+    $jsPath = dirname(__DIR__) . '/assets/script.js';
+    $jsVer  = file_exists($jsPath) ? (string) filemtime($jsPath) : '1';
     ?>
     </main>
 
     <footer class="site-footer">
-        <div class="container footer-inner">
-            <span>HouseRent (<code>houserent.app</code>) - Crowdsourced To-Let Directory</span>
-            <span>Map-Free Cascading Search &bull; Archive &bull; Sublets</span>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand-col">
+                    <a href="<?= e($prefix) ?>index.php" class="brand footer-brand">
+                        <span class="brand-mark" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="m3 10.5 9-7.5 9 7.5"/>
+                                <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/>
+                                <path d="M9.5 21v-6a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v6"/>
+                            </svg>
+                        </span>
+                        <span class="brand-text">House<span>Rent</span></span>
+                    </a>
+                    <p class="footer-tagline">
+                        Digitizing offline To-Let signboards across Bangladesh with crowdsourced photos, OCR phone extraction, grayed-out vacancy history, and co-tenant team-ups.
+                    </p>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Explore</h3>
+                    <a href="<?= e($prefix) ?>index.php">Browse Rentals</a>
+                    <a href="<?= e($prefix) ?>index.php?show_archived=1">Archived Past Listings</a>
+                    <a href="<?= e($prefix) ?>post_tolet.php">Post a To-Let Board</a>
+                    <a href="<?= e($prefix) ?>wallet.php">Scout Points Wallet</a>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Categories</h3>
+                    <a href="<?= e($prefix) ?>index.php?category=flat">Family Flats</a>
+                    <a href="<?= e($prefix) ?>index.php?category=bachelor">Bachelor Mess</a>
+                    <a href="<?= e($prefix) ?>index.php?category=room_sublet">Room Sublets</a>
+                    <a href="<?= e($prefix) ?>index.php?category=godown_sublet">Godown / Gudam</a>
+                    <a href="<?= e($prefix) ?>index.php?category=office">Office Spaces</a>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Platform</h3>
+                    <a href="<?= e($prefix) ?>login.php">Sign In</a>
+                    <a href="<?= e($prefix) ?>register.php">Create Account</a>
+                    <span class="footer-meta">8 Divisions &bull; 64 Districts</span>
+                    <span class="footer-meta">Map-Free Cascading Search</span>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>&copy; <?= date('Y') ?> HouseRent (<code>houserent.app</code>). Crowdsourced To-Let Directory.</span>
+                <span>Built for fast, broker-free home hunting</span>
+            </div>
         </div>
     </footer>
 
-    <script src="<?= e($prefix) ?>assets/script.js"></script>
+    <script src="<?= e($prefix) ?>assets/script.js?v=<?= e($jsVer) ?>"></script>
 </body>
 </html>
     <?php

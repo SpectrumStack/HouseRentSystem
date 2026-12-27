@@ -160,15 +160,16 @@ $csrfToken = csrf_token();
 render_header('Manage Locations', true);
 ?>
 
-<div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:18px;">
-    <div>
-        <h1 style="font-size:24px; margin-bottom:4px;">Manage Cascading Locations</h1>
-        <p style="font-size:14px; color:var(--text-muted);">
-            Add, rename, or clean up Countries, Divisions, Districts/Cities, and Areas/Upazilas.
-        </p>
+<section class="page-hero is-teal">
+    <div class="page-hero-copy">
+        <span class="page-hero-eyebrow">Admin Hierarchy Manager</span>
+        <h1>Cascading Locations</h1>
+        <p>Add, rename, or clean up Countries, Divisions, Districts/Cities, and Areas/Upazilas dynamically.</p>
     </div>
-    <a href="index.php" class="btn btn-secondary">Back to Admin Dashboard</a>
-</div>
+    <div class="page-hero-actions">
+        <a href="index.php" class="btn btn-hero-glass">Back to Dashboard</a>
+    </div>
+</section>
 
 <div class="browse-layout">
     <aside class="card filter-panel">

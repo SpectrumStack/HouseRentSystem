@@ -274,12 +274,13 @@ render_header('Post To-Let');
 ?>
 
 <div class="post-shell">
-    <div style="margin-bottom:18px;">
-        <h1 style="font-size:24px; margin-bottom:4px;">Post a To-Let Signboard</h1>
-        <p style="font-size:14px; color:var(--text-muted);">
-            Snap the board, pick the area, enter phone &amp; rent, and you are done in seconds.
-        </p>
-    </div>
+    <section class="page-hero is-cobalt">
+        <div class="page-hero-copy">
+            <span class="page-hero-eyebrow">Crowdsourced Signboard Studio</span>
+            <h1>Post a To-Let Signboard</h1>
+            <p>Snap the board, pick the area, enter phone &amp; rent, and publish in seconds with OCR auto-fill.</p>
+        </div>
+    </section>
 
     <div class="card">
         <?php if (!empty($errors)): ?>

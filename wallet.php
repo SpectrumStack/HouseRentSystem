@@ -148,15 +148,16 @@ $csrfToken     = csrf_token();
 render_header('Contributor Wallet');
 ?>
 
-<div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:18px;">
-    <div>
-        <h1 style="font-size:24px; margin-bottom:4px;">Contributor Points Wallet</h1>
-        <p style="font-size:14px; color:var(--text-muted);">
-            Earn points for verified To-Let signboard photos and status reports (1 Point = ৳1.00).
-        </p>
+<section class="page-hero is-emerald">
+    <div class="page-hero-copy">
+        <span class="page-hero-eyebrow">Scout Rewards &amp; MFS Payouts</span>
+        <h1>Contributor Points Wallet</h1>
+        <p>Earn points for verified To-Let signboard photos and status reports (1 Point = ৳1.00).</p>
     </div>
-    <a href="post_tolet.php" class="btn btn-primary">Post New To-Let</a>
-</div>
+    <div class="page-hero-actions">
+        <a href="post_tolet.php" class="btn btn-hero-primary">Post New To-Let</a>
+    </div>
+</section>
 
 <section class="kpi-grid">
     <div class="card kpi-card">

@@ -170,6 +170,9 @@ render_header((string) $listing['title']);
                 <?php $firstImg = $validImages[0]; ?>
                 <div class="gallery-stage">
                     <img src="<?= e($firstImg['clean_path']) ?>" alt="<?= e($listing['title']) ?>" data-gallery-main>
+                    <span class="thumb-status-chip is-gallery <?= $isGrayed ? 'is-archived' : 'is-live' ?>">
+                        <?= $isGrayed ? 'Archived Listing' : 'Verified Signboard' ?>
+                    </span>
                 </div>
                 <div class="gallery-caption" data-gallery-caption>
                     Photo type: <?= e(ucfirst((string) $firstImg['image_type'])) ?>

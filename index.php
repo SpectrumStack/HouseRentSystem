@@ -195,8 +195,57 @@ $stmt->execute($params);
 $listings = $stmt->fetchAll();
 $resultCount = count($listings);
 
+$activeListingsTotal = (int) $pdo->query("SELECT COUNT(*) FROM listings WHERE status = 'active'")->fetchColumn();
+$areaCoverageTotal   = (int) $pdo->query("SELECT COUNT(*) FROM locations WHERE level = 'area'")->fetchColumn();
+$openTeamUpsTotal    = (int) $pdo->query("SELECT COUNT(*) FROM team_ups WHERE status = 'open'")->fetchColumn();
+
 render_header('Browse Rentals');
 ?>
+
+<section class="hero-banner" aria-label="HouseRent overview">
+    <div class="hero-glow hero-glow-a" aria-hidden="true"></div>
+    <div class="hero-glow hero-glow-b" aria-hidden="true"></div>
+    <div class="hero-inner">
+        <div class="hero-copy">
+            <span class="hero-eyebrow">Crowdsourced To-Let Network &bull; Bangladesh</span>
+            <h1>Find real street rentals <span class="hero-gradient-text">without broker fees.</span></h1>
+            <p>
+                Discover verified To-Let signboards, room &amp; godown sublets, archived past rents, and open co-tenant team-ups across all 8 divisions.
+            </p>
+
+            <form method="get" action="index.php" class="hero-search-form" role="search">
+                <div class="hero-search-input-wrap">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8"/>
+                        <path d="m21 21-4.3-4.3"/>
+                    </svg>
+                    <input type="text" name="q" value="<?= e($keyword) ?>" placeholder="Search area, road, flat, sublet or godown...">
+                </div>
+                <button type="submit" class="btn btn-hero-primary">Search</button>
+                <a href="post_tolet.php" class="btn btn-hero-glass">Post To-Let</a>
+            </form>
+        </div>
+
+        <div class="hero-stats" aria-label="Live platform statistics">
+            <div class="hero-stat-card">
+                <span class="hero-stat-value"><?= $activeListingsTotal ?></span>
+                <span class="hero-stat-label">Active Signboards</span>
+            </div>
+            <div class="hero-stat-card">
+                <span class="hero-stat-value">8</span>
+                <span class="hero-stat-label">BD Divisions</span>
+            </div>
+            <div class="hero-stat-card">
+                <span class="hero-stat-value"><?= $areaCoverageTotal ?></span>
+                <span class="hero-stat-label">Areas &amp; Thanas</span>
+            </div>
+            <div class="hero-stat-card">
+                <span class="hero-stat-value"><?= $openTeamUpsTotal ?></span>
+                <span class="hero-stat-label">Open Team-Ups</span>
+            </div>
+        </div>
+    </div>
+</section>
 
 <section class="browse-topbar">
     <div class="browse-summary-row">
@@ -405,6 +454,9 @@ render_header('Browse Rentals');
                                 <span>To-Let Signboard</span>
                             </div>
                         <?php endif; ?>
+                        <span class="thumb-status-chip <?= $isGrayed ? 'is-archived' : 'is-live' ?>">
+                            <?= $isGrayed ? 'Archived' : 'Verified' ?>
+                        </span>
                     </a>
 
                     <div class="listing-body">

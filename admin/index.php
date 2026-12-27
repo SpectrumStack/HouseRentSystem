@@ -207,18 +207,17 @@ $csrfToken = csrf_token();
 render_header('Admin Dashboard', true);
 ?>
 
-<div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:18px;">
-    <div>
-        <h1 style="font-size:24px; margin-bottom:4px;">Admin Moderation &amp; Payouts</h1>
-        <p style="font-size:14px; color:var(--text-muted);">
-            Verify signboard uploads, review archive status reports, inspect merged sightings, and process contributor payouts.
-        </p>
+<section class="page-hero is-indigo">
+    <div class="page-hero-copy">
+        <span class="page-hero-eyebrow">Admin Command Center</span>
+        <h1>Moderation &amp; Payouts</h1>
+        <p>Verify signboard uploads, review archive status reports, inspect merged sightings, and process contributor payouts.</p>
     </div>
-    <div class="inline-actions">
-        <a href="locations.php" class="btn btn-primary">Manage Locations</a>
-        <a href="../index.php" class="btn btn-secondary">Public Browse</a>
+    <div class="page-hero-actions">
+        <a href="locations.php" class="btn btn-hero-primary">Manage Locations</a>
+        <a href="../index.php" class="btn btn-hero-glass">Public Browse</a>
     </div>
-</div>
+</section>
 
 <section class="kpi-grid">
     <div class="card kpi-card">
