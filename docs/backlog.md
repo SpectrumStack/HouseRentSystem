@@ -50,12 +50,3 @@
 - [x] Build `admin/index.php` (RBAC-protected): approve/reject pending uploads, verify rented/restore reports, inspect OCR merges, and approve/mark Paid on payout requests.
 - [x] Build `admin/locations.php` (RBAC-protected): CRUD panel to add/edit Divisions, Districts/Cities, and Areas/Upazilas dynamically.
 
-### Sprint 7 - QA Testing, Seeded Demo & Live Deployment (Weeks 13 to 14)
-- [ ] Run end-to-end QA across all roles (Tenant, Contributor, Admin), security audit (XSS escaping via `htmlspecialchars()`, PDO prepared statements, file upload safety).
-- [ ] Prepare rich demo seed data (active listings, 4-month grayed-out listings, sublet/godown examples, Team-Up groups) for viva demonstration.
-- [ ] Deploy live to LAMP/cPanel (`houserent.app`) and finalize Practicum Report & Presentation Slides.
-
-## Section 3: Future Backlog / Icebox (Post-Practicum)
-- [ ] **AI Multi-Website Rental Scraper & Aggregator:** Scrape external rental websites using AI-based scrapers, deduplicate by phone/location, and merge into HouseRent's unified search index.
-- [ ] **WhatsApp / Call-Log Helper & Saved Alerts:** Notify users when a new To-Let signboard is uploaded in their saved area.
-- [ ] **Multi-Language Toggle (Bangla / English):** One-click Bangla & English UI switching.
