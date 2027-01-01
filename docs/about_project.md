@@ -56,11 +56,11 @@ Designed to be beginner-friendly, zero-build-step, and easy to deploy on standar
 | `team_ups` & `team_up_requests` | Co-Tenant Team-Up groups, rent-split slots, and join requests on listings. |
 | `status_reports` | User reports for marking listings rented or reporting grayed-out units vacant again. |
 | `point_transactions` & `payout_requests` | Contributor points ledger and MFS (bKash/Nagad) payout requests. |
+| `saved_alerts` | User-saved location, category, and max-rent alerts for new To-Let signboards. |
 
-## 6. Future Scope
-- **AI Multi-Website Rental Scraper & Aggregator:** Scrape external rental websites using AI-based scrapers, deduplicate by phone/location, and merge into HouseRent's unified search index.
-- **WhatsApp / Call-Log Helper & Saved Alerts:** Notify users when a new To-Let signboard is uploaded in their saved area.
-- **Multi-Language Toggle (Bangla / English):** One-click Bangla & English UI switching.
+## 6. Future Scope & Implemented Extras
+- **Implemented:** Multi-language toggle (`EN` / `বাংলা` via `t()` in `core/functions.php`), one-tap **WhatsApp** inquiry helper (`whatsapp_url()` on `details.php`), **Saved Area Alerts** (`saved_alerts` table, `Save Area Alert` on `index.php`, management card in `wallet.php`), and Mermaid **ERD & DFD** diagrams (`docs/diagrams.md`).
+- **Remaining Future Scope:** **AI Multi-Website Rental Scraper & Aggregator** (requires external scraping infrastructure and third-party terms compliance) and automated SMS/email alert delivery cron.
 
 ## 7. Exact Repository Folder Tree
 
@@ -97,6 +97,7 @@ houserent/
 └── docs/
     ├── ChangeLog.md
     ├── about_project.md
+    ├── diagrams.md
     ├── srs.md
     └── backlog.md
 ```

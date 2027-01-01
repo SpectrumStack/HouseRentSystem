@@ -485,6 +485,18 @@ render_header((string) $listing['title']);
                 </button>
             </div>
 
+            <?php
+            $waMessage = 'Assalamu Alaikum, I saw your To-Let listing "' . $listing['title'] . '" (' . format_detail_rent((int) $listing['monthly_rent']) . '/month) on HouseRent. Is it still available?';
+            $waHref    = whatsapp_url((string) $listing['landlord_phone'], $waMessage);
+            ?>
+            <?php if ($waHref !== ''): ?>
+                <div style="margin-top:8px;">
+                    <a href="<?= e($waHref) ?>" target="_blank" rel="noopener" class="btn btn-secondary btn-block btn-sm">
+                        <?= e(t('Message on WhatsApp', 'হোয়াটসঅ্যাপে মেসেজ করুন')) ?>
+                    </a>
+                </div>
+            <?php endif; ?>
+
             <ul class="meta-list" style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border-hairline);">
                 <li><strong>Spotted by:</strong> <?= e($listing['contributor_name']) ?></li>
                 <li><strong>Posted:</strong> <?= e(time_ago((string) $listing['created_at'])) ?></li>

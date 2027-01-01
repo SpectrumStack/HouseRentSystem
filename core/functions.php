@@ -12,6 +12,63 @@ if (session_status() === PHP_SESSION_NONE) {
 
 date_default_timezone_set('Asia/Dhaka');
 
+// Persist one-click language switch (English / Bangla) in session.
+if (isset($_GET['lang']) && in_array($_GET['lang'], ['en', 'bn'], true)) {
+    $_SESSION['lang'] = (string) $_GET['lang'];
+}
+
+/**
+ * Returns the active UI language code ('en' or 'bn').
+ */
+function current_lang(): string
+{
+    return (isset($_SESSION['lang']) && $_SESSION['lang'] === 'bn') ? 'bn' : 'en';
+}
+
+/**
+ * Returns localized UI text for English or Bangla.
+ */
+function t(string $en, string $bn): string
+{
+    return current_lang() === 'bn' ? $bn : $en;
+}
+
+/**
+ * Builds a URL for switching UI language while keeping current query params.
+ */
+function lang_switch_url(string $targetLang): string
+{
+    $params = $_GET;
+    $params['lang'] = $targetLang === 'bn' ? 'bn' : 'en';
+    $script = basename($_SERVER['SCRIPT_NAME'] ?? 'index.php');
+    $qs = http_build_query($params);
+    return $script . ($qs !== '' ? '?' . $qs : '');
+}
+
+/**
+ * Builds a WhatsApp chat URL for a Bangladeshi or international phone number.
+ */
+function whatsapp_url(string $rawPhone, string $message = ''): string
+{
+    $digits = preg_replace('/\D+/', '', $rawPhone) ?? '';
+    if (str_starts_with($digits, '01') && strlen($digits) === 11) {
+        $digits = '88' . $digits;
+    } elseif (str_starts_with($digits, '1') && strlen($digits) === 10) {
+        $digits = '880' . $digits;
+    }
+
+    if ($digits === '') {
+        return '';
+    }
+
+    $url = 'https://wa.me/' . $digits;
+    if ($message !== '') {
+        $url .= '?text=' . rawurlencode($message);
+    }
+
+    return $url;
+}
+
 /**
  * Escapes output safely for HTML rendering to prevent XSS.
  */
@@ -148,11 +205,11 @@ function normalize_phone(string $raw): string
 function category_label(string $code): string
 {
     $labels = [
-        'flat'          => 'Family Flat',
-        'bachelor'      => 'Bachelor',
-        'office'        => 'Office',
-        'room_sublet'   => 'Room / Seat Sublet',
-        'godown_sublet' => 'Godown (Gudam) Sublet',
+        'flat'          => t('Family Flat', 'ফ্যামিলি ফ্ল্যাট'),
+        'bachelor'      => t('Bachelor', 'ব্যাচেলর'),
+        'office'        => t('Office', 'অফিস'),
+        'room_sublet'   => t('Room / Seat Sublet', 'রুম / সিট সাবলেট'),
+        'godown_sublet' => t('Godown (Gudam) Sublet', 'গোডাউন (গুদাম) সাবলেট'),
     ];
 
     return $labels[$code] ?? ucfirst(str_replace('_', ' ', $code));
@@ -240,25 +297,30 @@ function render_header(string $title, bool $isAdmin = false): void
             </a>
 
             <nav class="nav-links" aria-label="Main navigation">
-                <a href="<?= e($prefix) ?>index.php" class="nav-link<?= (!$isAdmin && $page === 'index.php') ? ' is-active' : '' ?>">Browse</a>
-                <a href="<?= e($prefix) ?>post_tolet.php" class="nav-link<?= ($page === 'post_tolet.php') ? ' is-active' : '' ?>">Post To-Let</a>
-                <a href="<?= e($prefix) ?>wallet.php" class="nav-link<?= ($page === 'wallet.php') ? ' is-active' : '' ?>">Wallet</a>
+                <a href="<?= e($prefix) ?>index.php" class="nav-link<?= (!$isAdmin && $page === 'index.php') ? ' is-active' : '' ?>"><?= e(t('Browse', 'খুঁজুন')) ?></a>
+                <a href="<?= e($prefix) ?>post_tolet.php" class="nav-link<?= ($page === 'post_tolet.php') ? ' is-active' : '' ?>"><?= e(t('Post To-Let', 'টু-লেট দিন')) ?></a>
+                <a href="<?= e($prefix) ?>wallet.php" class="nav-link<?= ($page === 'wallet.php') ? ' is-active' : '' ?>"><?= e(t('Wallet', 'ওয়ালেট')) ?></a>
                 <?php if ($user !== null && $user['role'] === 'admin'): ?>
-                    <a href="<?= e($prefix) ?>admin/index.php" class="nav-link<?= $isAdmin ? ' is-active' : '' ?>">Admin</a>
+                    <a href="<?= e($prefix) ?>admin/index.php" class="nav-link<?= $isAdmin ? ' is-active' : '' ?>"><?= e(t('Admin', 'অ্যাডমিন')) ?></a>
                 <?php endif; ?>
             </nav>
 
             <div class="nav-actions">
+                <a
+                    href="<?= e(lang_switch_url(current_lang() === 'bn' ? 'en' : 'bn')) ?>"
+                    class="btn btn-ghost btn-sm"
+                    title="Switch language"
+                ><?= current_lang() === 'bn' ? 'EN' : 'বাংলা' ?></a>
                 <?php if ($user !== null): ?>
                     <span class="nav-user">
                         <span class="nav-user-dot" data-role="<?= e($user['role']) ?>" aria-hidden="true"></span>
                         <span class="nav-user-name"><?= e($user['name']) ?></span>
                         <span class="role-badge" data-role="<?= e($user['role']) ?>"><?= e(ucfirst($user['role'])) ?></span>
                     </span>
-                    <a href="<?= e($prefix) ?>logout.php" class="btn btn-ghost btn-sm">Logout</a>
+                    <a href="<?= e($prefix) ?>logout.php" class="btn btn-ghost btn-sm"><?= e(t('Logout', 'লগআউট')) ?></a>
                 <?php else: ?>
-                    <a href="<?= e($prefix) ?>login.php" class="btn btn-ghost btn-sm">Sign In</a>
-                    <a href="<?= e($prefix) ?>register.php" class="btn btn-primary btn-sm">Get Started</a>
+                    <a href="<?= e($prefix) ?>login.php" class="btn btn-ghost btn-sm"><?= e(t('Sign In', 'সাইন ইন')) ?></a>
+                    <a href="<?= e($prefix) ?>register.php" class="btn btn-primary btn-sm"><?= e(t('Get Started', 'নিবন্ধন')) ?></a>
                 <?php endif; ?>
             </div>
         </div>

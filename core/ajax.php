@@ -11,6 +11,8 @@
  *   - action=teamup_create  (POST)     : Creates a new Co-Tenant Team-Up group on an active listing
  *   - action=teamup_join    (POST)     : Sends a join request to an open Team-Up group
  *   - action=teamup_respond (POST)     : Organizer accepts or declines a pending join request
+ *   - action=save_alert     (POST)     : Saves an area alert for the signed-in user
+ *   - action=delete_alert   (POST)     : Removes a saved area alert owned by the signed-in user
  */
 
 ini_set('display_errors', '0');
@@ -412,6 +414,69 @@ try {
             'ok'       => true,
             'decision' => $decision,
             'message'  => $decision === 'accepted' ? 'Co-tenant request accepted.' : 'Co-tenant request declined.',
+        ]);
+    }
+
+    if ($action === 'save_alert') {
+        $user       = require_ajax_auth_and_csrf();
+        $locationId = (int) ($_POST['location_id'] ?? 0);
+        $rawCat     = trim((string) ($_POST['category'] ?? ''));
+        $allowedCat = ['flat', 'bachelor', 'office', 'room_sublet', 'godown_sublet'];
+        $category   = in_array($rawCat, $allowedCat, true) ? $rawCat : null;
+        $rawMaxRent = trim((string) ($_POST['max_rent'] ?? ''));
+        $maxRent    = ($rawMaxRent !== '' && (int) $rawMaxRent > 0) ? (int) $rawMaxRent : null;
+
+        if ($locationId <= 0) {
+            json_response(['ok' => false, 'error' => 'Select a division, city, or area first.'], 400);
+        }
+
+        $locStmt = $pdo->prepare('SELECT id, name FROM locations WHERE id = ? LIMIT 1');
+        $locStmt->execute([$locationId]);
+        $loc = $locStmt->fetch();
+        if (!$loc) {
+            json_response(['ok' => false, 'error' => 'Selected location not found.'], 404);
+        }
+
+        $dupStmt = $pdo->prepare(
+            'SELECT id FROM saved_alerts
+             WHERE user_id = ? AND location_id = ? AND (category <=> ?) AND (max_rent <=> ?)
+             LIMIT 1'
+        );
+        $dupStmt->execute([(int) $user['id'], $locationId, $category, $maxRent]);
+        if ($dupStmt->fetch()) {
+            json_response(['ok' => true, 'message' => 'You already saved an alert for ' . $loc['name'] . '.']);
+        }
+
+        $insStmt = $pdo->prepare(
+            'INSERT INTO saved_alerts (user_id, location_id, category, max_rent) VALUES (?, ?, ?, ?)'
+        );
+        $insStmt->execute([(int) $user['id'], $locationId, $category, $maxRent]);
+
+        json_response([
+            'ok'       => true,
+            'alert_id' => (int) $pdo->lastInsertId(),
+            'message'  => 'Alert saved for ' . $loc['name'] . '. View it anytime in Wallet.',
+        ]);
+    }
+
+    if ($action === 'delete_alert') {
+        $user    = require_ajax_auth_and_csrf();
+        $alertId = (int) ($_POST['alert_id'] ?? 0);
+
+        if ($alertId <= 0) {
+            json_response(['ok' => false, 'error' => 'Invalid alert ID.'], 400);
+        }
+
+        $delStmt = $pdo->prepare('DELETE FROM saved_alerts WHERE id = ? AND user_id = ?');
+        $delStmt->execute([$alertId, (int) $user['id']]);
+
+        if ($delStmt->rowCount() === 0) {
+            json_response(['ok' => false, 'error' => 'Alert not found or not owned by you.'], 404);
+        }
+
+        json_response([
+            'ok'      => true,
+            'message' => 'Saved alert removed.',
         ]);
     }
 

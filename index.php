@@ -207,10 +207,10 @@ render_header('Browse Rentals');
     <div class="hero-glow hero-glow-b" aria-hidden="true"></div>
     <div class="hero-inner">
         <div class="hero-copy">
-            <span class="hero-eyebrow">Crowdsourced To-Let Network &bull; Bangladesh</span>
-            <h1>Find real street rentals <span class="hero-gradient-text">without broker fees.</span></h1>
+            <span class="hero-eyebrow"><?= e(t('Crowdsourced To-Let Network - Bangladesh', 'কমিউনিটি টু-লেট নেটওয়ার্ক - বাংলাদেশ')) ?></span>
+            <h1><?= e(t('Find real street rentals', 'ব্রোকার ছাড়াই খুঁজুন')) ?> <span class="hero-gradient-text"><?= e(t('without broker fees.', 'আসল টু-লেট বাসা।')) ?></span></h1>
             <p>
-                Discover verified To-Let signboards, room &amp; godown sublets, archived past rents, and open co-tenant team-ups across all 8 divisions.
+                <?= e(t('Discover verified To-Let signboards, room & godown sublets, archived past rents, and open co-tenant team-ups across all 8 divisions.', '৮টি বিভাগের যাচাইকৃত টু-লেট সাইনবোর্ড, রুম ও গোডাউন সাবলেট, পুরোনো ভাড়ার তথ্য এবং রুমমেট টিম-আপ এক জায়গায়।')) ?>
             </p>
 
             <form method="get" action="index.php" class="hero-search-form" role="search">
@@ -219,10 +219,10 @@ render_header('Browse Rentals');
                         <circle cx="11" cy="11" r="8"/>
                         <path d="m21 21-4.3-4.3"/>
                     </svg>
-                    <input type="text" name="q" value="<?= e($keyword) ?>" placeholder="Search area, road, flat, sublet or godown...">
+                    <input type="text" name="q" value="<?= e($keyword) ?>" placeholder="<?= e(t('Search area, road, flat, sublet or godown...', 'এলাকা, রোড, ফ্ল্যাট, সাবলেট বা গোডাউন খুঁজুন...')) ?>">
                 </div>
-                <button type="submit" class="btn btn-hero-primary">Search</button>
-                <a href="post_tolet.php" class="btn btn-hero-glass">Post To-Let</a>
+                <button type="submit" class="btn btn-hero-primary"><?= e(t('Search', 'খুঁজুন')) ?></button>
+                <a href="post_tolet.php" class="btn btn-hero-glass"><?= e(t('Post To-Let', 'টু-লেট দিন')) ?></a>
             </form>
         </div>
 
@@ -281,12 +281,12 @@ render_header('Browse Rentals');
     </div>
 
     <div class="category-tabs" aria-label="Quick category filter">
-        <a href="<?= e(build_filter_url(['category' => null])) ?>" class="category-tab<?= $category === '' ? ' is-active' : '' ?>">All</a>
-        <a href="<?= e(build_filter_url(['category' => 'flat'])) ?>" class="category-tab<?= $category === 'flat' ? ' is-active' : '' ?>">Family Flat</a>
-        <a href="<?= e(build_filter_url(['category' => 'bachelor'])) ?>" class="category-tab<?= $category === 'bachelor' ? ' is-active' : '' ?>">Bachelor</a>
-        <a href="<?= e(build_filter_url(['category' => 'office'])) ?>" class="category-tab<?= $category === 'office' ? ' is-active' : '' ?>">Office</a>
-        <a href="<?= e(build_filter_url(['category' => 'room_sublet'])) ?>" class="category-tab<?= $category === 'room_sublet' ? ' is-active' : '' ?>">Room Sublet</a>
-        <a href="<?= e(build_filter_url(['category' => 'godown_sublet'])) ?>" class="category-tab<?= $category === 'godown_sublet' ? ' is-active' : '' ?>">Godown Sublet</a>
+        <a href="<?= e(build_filter_url(['category' => null])) ?>" class="category-tab<?= $category === '' ? ' is-active' : '' ?>"><?= e(t('All', 'সব')) ?></a>
+        <a href="<?= e(build_filter_url(['category' => 'flat'])) ?>" class="category-tab<?= $category === 'flat' ? ' is-active' : '' ?>"><?= e(t('Family Flat', 'ফ্যামিলি ফ্ল্যাট')) ?></a>
+        <a href="<?= e(build_filter_url(['category' => 'bachelor'])) ?>" class="category-tab<?= $category === 'bachelor' ? ' is-active' : '' ?>"><?= e(t('Bachelor', 'ব্যাচেলর')) ?></a>
+        <a href="<?= e(build_filter_url(['category' => 'office'])) ?>" class="category-tab<?= $category === 'office' ? ' is-active' : '' ?>"><?= e(t('Office', 'অফিস')) ?></a>
+        <a href="<?= e(build_filter_url(['category' => 'room_sublet'])) ?>" class="category-tab<?= $category === 'room_sublet' ? ' is-active' : '' ?>"><?= e(t('Room Sublet', 'রুম সাবলেট')) ?></a>
+        <a href="<?= e(build_filter_url(['category' => 'godown_sublet'])) ?>" class="category-tab<?= $category === 'godown_sublet' ? ' is-active' : '' ?>"><?= e(t('Godown Sublet', 'গোডাউন সাবলেট')) ?></a>
     </div>
 </section>
 
@@ -401,10 +401,35 @@ render_header('Browse Rentals');
             </div>
 
             <div class="filter-actions">
-                <button type="submit" class="btn btn-primary" style="flex:1;">Apply Filters</button>
-                <a href="index.php" class="btn btn-ghost">Reset</a>
+                <button type="submit" class="btn btn-primary" style="flex:1;"><?= e(t('Apply Filters', 'ফিল্টার দিন')) ?></button>
+                <a href="index.php" class="btn btn-ghost"><?= e(t('Reset', 'রিসেট')) ?></a>
             </div>
         </form>
+
+        <?php
+        $alertLocationId = $areaId > 0 ? $areaId : ($cityId > 0 ? $cityId : $divisionId);
+        if ($alertLocationId > 0):
+        ?>
+            <div style="margin-top:12px; padding-top:12px; border-top:1px solid var(--border-hairline);">
+                <div class="alert alert-info" data-alert-status hidden role="status" style="margin-bottom:8px; font-size:12.5px;"></div>
+                <?php if (is_logged_in()): ?>
+                    <button
+                        type="button"
+                        class="btn btn-secondary btn-block btn-sm"
+                        data-save-alert
+                        data-location-id="<?= (int) $alertLocationId ?>"
+                        data-category="<?= e($category) ?>"
+                        data-max-rent="<?= $maxRent !== null ? (int) $maxRent : '' ?>"
+                        data-csrf="<?= e(csrf_token()) ?>"
+                        data-ajax-url="core/ajax.php"
+                    >
+                        <?= e(t('Save Area Alert', 'এলাকা অ্যালার্ট সেভ করুন')) ?>
+                    </button>
+                <?php else: ?>
+                    <a href="login.php" class="btn btn-secondary btn-block btn-sm"><?= e(t('Sign In to Save Alert', 'অ্যালার্ট সেভ করতে সাইন ইন')) ?></a>
+                <?php endif; ?>
+            </div>
+        <?php endif; ?>
     </aside>
 
     <section class="listings-feed" aria-label="Rental listings">

@@ -82,6 +82,7 @@ houserent/
 ## Documentation
 
 - [Project Overview & Architecture](docs/about_project.md)
+- [Architecture Diagrams (ERD & DFD)](docs/diagrams.md)
 - [Software Requirements Specification (SRS)](docs/srs.md)
 - [Sprint Backlog & Icebox](docs/backlog.md)
 - [Changelog](docs/ChangeLog.md)

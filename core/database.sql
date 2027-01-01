@@ -10,6 +10,7 @@ USE houserent;
 
 SET FOREIGN_KEY_CHECKS = 0;
 
+DROP TABLE IF EXISTS saved_alerts;
 DROP TABLE IF EXISTS payout_requests;
 DROP TABLE IF EXISTS point_transactions;
 DROP TABLE IF EXISTS status_reports;
@@ -186,6 +187,21 @@ CREATE TABLE payout_requests (
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     processed_at DATETIME NULL,
     CONSTRAINT fk_payout_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ----------------------------------------------------------------------------
+-- 10. Saved Area Alerts (Notify Users of New To-Let Signboards in Saved Area)
+-- ----------------------------------------------------------------------------
+CREATE TABLE saved_alerts (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    location_id INT NOT NULL,
+    category ENUM('flat', 'bachelor', 'office', 'room_sublet', 'godown_sublet') NULL,
+    max_rent INT NULL,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    INDEX idx_saved_alerts_user (user_id),
+    CONSTRAINT fk_saved_alert_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+    CONSTRAINT fk_saved_alert_location FOREIGN KEY (location_id) REFERENCES locations(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ============================================================================

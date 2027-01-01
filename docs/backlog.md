@@ -18,7 +18,7 @@
 ### Sprint 1 - Ideation, Planning & Project Initialization (Weeks 1 to 2)
 - [x] Initialize simplified `houserent/` repository folder structure (`.gitignore`, root PHP skeletons, `admin/`, `core/`, `assets/`, `docs/`).
 - [x] Create `README.md`, `docs/about_project.md`, `docs/srs.md`, and `docs/backlog.md`.
-- [ ] Design ER Diagram (ERD) and Data Flow Diagram (DFD) for practicum documentation.
+- [x] Design ER Diagram (ERD) and Data Flow Diagram (DFD) for practicum documentation (`docs/diagrams.md`).
 
 ### Sprint 2 - Database Schema & Authentication Foundation (Weeks 3 to 4)
 - [x] Write `core/database.sql` with all normalized MySQL tables (`users`, `locations`, `listings`, `listing_images`, `team_ups`, `team_up_requests`, `status_reports`, `point_transactions`, `payout_requests`).

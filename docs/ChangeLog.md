@@ -5,6 +5,10 @@ All notable project changes for **HouseRent (`houserent.app`)** are tracked here
 ## Unreleased
 
 ### Added
+- Multi-language toggle (`EN` / `বাংলা`) via `current_lang()`, `t()`, and `lang_switch_url()` in `core/functions.php`, wired to the navbar, `index.php` hero/tabs/filter buttons, `details.php`, and `wallet.php`.
+- WhatsApp inquiry helper (`whatsapp_url()`) on `details.php` with pre-filled listing title and rent message.
+- Saved Area Alerts: `saved_alerts` table in `core/database.sql`, `action=save_alert` and `action=delete_alert` endpoints in `core/ajax.php`, `Save Area Alert` button on `index.php`, alert management card in `wallet.php`, and `initSavedAlerts()` in `assets/script.js` (no CSS design changes).
+- `docs/diagrams.md` with Mermaid Entity-Relationship Diagram (ERD) covering all 10 tables and Level 1 Data Flow Diagram (DFD) for practicum documentation.
 - Quick login role buttons (Admin, Scout, Hunter) on `login.php` wired via `initDemoQuickLogin()` in `assets/script.js` and styled in `assets/style.css` so users can sign into any demo role through the standard CSRF-protected login form.
 - `assets/demo/*.jpg` standard 960x640 realistic To-Let signboard, exterior, and interior photos replacing placeholder SVGs across all 7 seeded listings in `core/database.sql` (including dedicated interior photos for the Dhanmondi flat and Mirpur room sublet).
 - `assets/favicon.svg` brand favicon matching the Fluent Blue HR mark linked in `core/functions.php`.

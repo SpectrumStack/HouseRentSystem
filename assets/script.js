@@ -21,6 +21,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initTeamUpActions();
     initDemoQuickLogin();
     initPasswordToggle();
+    initSavedAlerts();
 });
 
 /**
@@ -562,6 +563,63 @@ function initPasswordToggle() {
             btn.setAttribute('aria-pressed', showing ? 'false' : 'true');
             btn.setAttribute('aria-label', showing ? 'Show password' : 'Hide password');
         });
+    });
+}
+
+/**
+ * Wires Save Area Alert (index.php) and Remove Alert (wallet.php) AJAX actions.
+ */
+function initSavedAlerts() {
+    document.addEventListener('click', async (event) => {
+        const saveBtn = event.target.closest('[data-save-alert]');
+        if (saveBtn) {
+            const statusBox = document.querySelector('[data-alert-status]');
+            saveBtn.disabled = true;
+            try {
+                const data = await postAjaxForm(saveBtn.dataset.ajaxUrl || 'core/ajax.php', {
+                    action: 'save_alert',
+                    location_id: saveBtn.dataset.locationId || '',
+                    category: saveBtn.dataset.category || '',
+                    max_rent: saveBtn.dataset.maxRent || '',
+                    csrf_token: saveBtn.dataset.csrf || '',
+                });
+                if (statusBox) {
+                    setInlineStatus(statusBox, 'success', data.message || 'Alert saved.');
+                }
+            } catch (err) {
+                if (statusBox) {
+                    setInlineStatus(statusBox, 'error', (err && err.message) ? err.message : 'Could not save alert.');
+                }
+            } finally {
+                saveBtn.disabled = false;
+            }
+            return;
+        }
+
+        const delBtn = event.target.closest('[data-delete-alert]');
+        if (delBtn) {
+            const statusBox = document.querySelector('[data-alert-status]');
+            delBtn.disabled = true;
+            try {
+                const data = await postAjaxForm(delBtn.dataset.ajaxUrl || 'core/ajax.php', {
+                    action: 'delete_alert',
+                    alert_id: delBtn.dataset.alertId || '',
+                    csrf_token: delBtn.dataset.csrf || '',
+                });
+                const row = delBtn.closest('.teamup-request-row');
+                if (row) {
+                    row.remove();
+                }
+                if (statusBox) {
+                    setInlineStatus(statusBox, 'success', data.message || 'Saved alert removed.');
+                }
+            } catch (err) {
+                delBtn.disabled = false;
+                if (statusBox) {
+                    setInlineStatus(statusBox, 'error', (err && err.message) ? err.message : 'Could not remove alert.');
+                }
+            }
+        }
     });
 }
 

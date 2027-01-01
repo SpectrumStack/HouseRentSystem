@@ -145,6 +145,26 @@ $pointsBalance = (int) ($userRow['points_balance'] ?? 0);
 $defaultMfs    = (string) ($userRow['mfs_number'] ?? $userRow['phone'] ?? '');
 $csrfToken     = csrf_token();
 
+// Fetch saved area alerts for the current user
+$alertStmt = $pdo->prepare(
+    "SELECT sa.id, sa.location_id, sa.category, sa.max_rent, sa.created_at,
+            loc.name AS location_name, loc.level AS location_level,
+            (
+                SELECT COUNT(*)
+                FROM listings l
+                WHERE l.status = 'active'
+                  AND (l.area_id = sa.location_id OR l.city_id = sa.location_id OR l.division_id = sa.location_id)
+                  AND (sa.category IS NULL OR l.category = sa.category)
+                  AND (sa.max_rent IS NULL OR l.monthly_rent <= sa.max_rent)
+            ) AS matching_count
+     FROM saved_alerts sa
+     INNER JOIN locations loc ON loc.id = sa.location_id
+     WHERE sa.user_id = ?
+     ORDER BY sa.id DESC"
+);
+$alertStmt->execute([$userId]);
+$savedAlerts = $alertStmt->fetchAll();
+
 render_header('Contributor Wallet');
 ?>
 
@@ -346,6 +366,55 @@ render_header('Contributor Wallet');
                                 <?php endif; ?>
                             </div>
                             <span class="pill <?= e($pClass) ?>"><?= e(ucfirst((string) $pay['status'])) ?></span>
+                        </div>
+                    <?php endforeach; ?>
+                </div>
+            <?php endif; ?>
+        </div>
+
+        <div class="card">
+            <h2 class="section-heading"><?= e(t('Saved Area Alerts', 'সেভ করা এলাকা অ্যালার্ট')) ?></h2>
+            <div class="alert alert-info" data-alert-status hidden role="status"></div>
+            <?php if (empty($savedAlerts)): ?>
+                <p style="font-size:13.5px; color:var(--text-muted);">
+                    No saved area alerts yet. Filter any division, district, or area on the Browse page and click <strong>Save Area Alert</strong>.
+                </p>
+            <?php else: ?>
+                <div style="display:flex; flex-direction:column; gap:10px;">
+                    <?php foreach ($savedAlerts as $al): ?>
+                        <?php
+                        $browseParam = match ($al['location_level']) {
+                            'division' => 'division_id',
+                            'city'     => 'city_id',
+                            default    => 'area_id',
+                        };
+                        $browseQuery = [$browseParam => (int) $al['location_id']];
+                        if (!empty($al['category'])) {
+                            $browseQuery['category'] = (string) $al['category'];
+                        }
+                        if (!empty($al['max_rent'])) {
+                            $browseQuery['max_rent'] = (int) $al['max_rent'];
+                        }
+                        ?>
+                        <div class="teamup-request-row">
+                            <div>
+                                <a href="index.php?<?= e(http_build_query($browseQuery)) ?>"><strong><?= e($al['location_name']) ?></strong></a>
+                                <div style="font-size:12px; color:var(--text-muted);">
+                                    <?= !empty($al['category']) ? e(category_label((string) $al['category'])) : 'All categories' ?>
+                                    <?= !empty($al['max_rent']) ? ' &bull; Max ৳' . number_format((int) $al['max_rent']) : '' ?>
+                                    &bull; <?= (int) $al['matching_count'] ?> active
+                                </div>
+                            </div>
+                            <button
+                                type="button"
+                                class="btn btn-danger-ghost btn-sm"
+                                data-delete-alert
+                                data-alert-id="<?= (int) $al['id'] ?>"
+                                data-csrf="<?= e($csrfToken) ?>"
+                                data-ajax-url="core/ajax.php"
+                            >
+                                Remove
+                            </button>
                         </div>
                     <?php endforeach; ?>
                 </div>
